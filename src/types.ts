@@ -61,4 +61,6 @@ export interface AwardItem {
   note?: string;
   iconName: string;
   highlight?: boolean;
+  imageUrl?: string;
+  detailedContent?: string;
 }

@@ -272,6 +272,8 @@ export const awardsData: AwardItem[] = [
     note: '能精准看懂面部动作单元（Action Units），捕捉毫秒级情绪线索',
     iconName: 'Smile',
     highlight: true,
+    imageUrl: '/images/facs.jpg',
+    detailedContent: '经过系统的 FACS（面部动作编码系统）学习与考核，能够精准识别和编码多达几十种面部肌肉的细微动作单元（Action Units）。这项技能在用户访谈、可用性测试以及心理实验中，帮助我超越了表面的语言反馈，直接从用户的下意识表情中洞察到紧张、困惑、愉悦等真实情绪状态，显著提升了用户研究数据的效度。',
   },
   {
     id: 'cert-cet6',
@@ -282,6 +284,8 @@ export const awardsData: AwardItem[] = [
     note: '具备流畅的专业英语文献阅读与学术研讨交流能力',
     iconName: 'Languages',
     highlight: true,
+    imageUrl: '/images/english.jpg',
+    detailedContent: '高分通过全国大学英语四六级考试。不仅证明了扎实的英语基础，更为日常查阅心理学与 HCI（人机交互）领域的国际前沿文献、参与英文学术研讨会以及处理外文调研数据提供了强有力的语言支持。',
   },
   {
     id: 'cert-ncre',
@@ -291,6 +295,8 @@ export const awardsData: AwardItem[] = [
     level: '国家级认证',
     note: '熟练进行高级数据表格处理、文案排版与演示文稿制作',
     iconName: 'FileText',
+    imageUrl: '/images/jsj.jpg',
+    detailedContent: '精通 Word、Excel、PowerPoint 高阶功能应用。在大量科研数据收集与清洗过程中，能够利用高级函数、数据透视表和宏处理实现数据的快速筛选与预处理；同时，在制作项目汇报、开题答辩等 PPT 方面，具备专业的排版与视觉信息传达能力。',
   },
   {
     id: 'cert-sports',
@@ -300,6 +306,8 @@ export const awardsData: AwardItem[] = [
     level: '国家级资质',
     note: '热爱团队协作与体能训练，具备出色的抗压与现场指导领导力',
     iconName: 'Trophy',
+    imageUrl: '/images/sport.jpg',
+    detailedContent: '持有国家体育总局颁发的板球与足球指导资质。长期的体育竞技与执裁经验，塑造了我极强的抗压能力、快速决策能力以及团队沟通协调能力。在带领团队、指导成员进行训练和比赛的过程中，锻炼了我的组织领导力。',
   },
 
   // 竞赛奖项
@@ -312,6 +320,8 @@ export const awardsData: AwardItem[] = [
     note: '动画类赛道：负责脚本撰写、插画分镜与 Premiere 音频后期全流程',
     iconName: 'Award',
     highlight: true,
+    imageUrl: '/images/计算机设计大赛-1.jpg',
+    detailedContent: '在全国顶尖的高校计算机赛事中，所在团队凭借创意与执行力斩获国家级奖项。我个人负责了核心的脚本结构撰写、分镜插画设计，并使用 Premiere 和 Audition 独立完成了音频的后期制作与混音处理，展现了出色的跨媒介数字内容创作能力与团队协作精神。',
   },
   {
     id: 'comp-houcan',
@@ -322,6 +332,8 @@ export const awardsData: AwardItem[] = [
     note: '担任项目组长：主导前沿文献检索、量表设计方案编制与团队统筹协调',
     iconName: 'Medal',
     highlight: true,
+    imageUrl: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    detailedContent: '作为团队的核心负责人，主导了心理测评工具的创新研发。从前期的相关主题（如焦虑、学习倦怠等）海量文献检索，到测评量表条目的编写、信效度检验，再到最终的报告撰写与团队工作分配，全程把控项目质量与进度，体现了严谨的学术科研思维与项目管理能力。',
   },
   {
     id: 'comp-security',
@@ -331,6 +343,8 @@ export const awardsData: AwardItem[] = [
     level: '国家级/省部级',
     note: '创新设计安全硬件使用与防泄漏交互方案，体现产品思维',
     iconName: 'ShieldCheck',
+    imageUrl: '/images/安全教育.jpg',
+    detailedContent: '针对数字化时代的安全泄露痛点，设计了一套结合软硬件的创新防泄漏交互方案。在项目中，我深入应用了产品设计思维，从用户使用场景出发，优化了安全验证的交互流程，既保障了方案的高安全性，又兼顾了使用的便捷性与流畅体验。',
   },
   {
     id: 'comp-speech',
@@ -340,6 +354,8 @@ export const awardsData: AwardItem[] = [
     level: '权威赛事',
     note: '历经七八稿逐字打磨，练习数十次，具备从容优秀的公开表达与临场应变力',
     iconName: 'Mic',
+    imageUrl: '/images/21.jpg',
+    detailedContent: '参赛期间，我独自完成了全英文演讲稿的构思、撰写与七八次以上的逐字润色。通过几十次的录音复盘与舞台演练，不仅极大地提升了英语口语与逻辑表达能力，更培养了在数百人面前自信、从容演讲的台风与极强的抗压心理素质。',
   },
   {
     id: 'comp-video',
@@ -349,6 +365,8 @@ export const awardsData: AwardItem[] = [
     level: '校级一等奖',
     note: '独立包办剧本脚本、现场拍摄、双语字幕与后期剪辑制作',
     iconName: 'Video',
+    imageUrl: '/images/英语短视频大赛-1.jpg',
+    detailedContent: '从零开始，全栈式完成短视频创作。涵盖了前期的双语剧本策划、分镜设计，到中期的外景拍摄、光影调度，再到后期的 Premiere 剪辑、特效字幕添加及配乐处理，最终以高质量的成片从众多参赛作品中脱颖而出夺得一等奖。',
   },
   {
     id: 'comp-paper',
@@ -358,6 +376,8 @@ export const awardsData: AwardItem[] = [
     level: '校级一等奖',
     note: '担任组长：统筹选题分工、严抓调研进度并把控最终学术格式与质量',
     iconName: 'BookOpen',
+    imageUrl: '/images/思想理论.jpg',
+    detailedContent: '带领团队深入基层社区进行实地走访与问卷调研，收集了丰富的一手资料。作为组长，我不仅负责核心调研提纲的设计，还主导了最终近万字社会实践论文的撰写与定稿，严格把控数据论证的严密性与学术排版的规范性，获得评审专家的一致好评。',
   },
 ];
 
