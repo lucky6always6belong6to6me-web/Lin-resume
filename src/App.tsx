@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HeaderNavbar } from './components/HeaderNavbar';
 import { HeroSection } from './components/HeroSection';
+import { LetterMenu } from './components/LetterMenu';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { AwardsSection } from './components/AwardsSection';
@@ -36,6 +37,12 @@ export default function App() {
           <HeroSection
             onShowToast={showToast}
             onOpenContact={() => setIsContactOpen(true)}
+          />
+          <LetterMenu
+            onNavigate={(id) => {
+              const el = document.getElementById(id);
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
           />
           <SkillsSection />
           <ExperienceSection />
