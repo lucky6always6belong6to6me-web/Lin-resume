@@ -5,46 +5,41 @@ import {
   Code2,
   LayoutTemplate,
   Sparkles,
-  CheckCircle2,
   TrendingUp,
+  FolderOpen
 } from 'lucide-react';
 import { skillsData } from '../data/resumeData';
 
 export const SkillsSection: React.FC = () => {
   const getIcon = (iconName: string) => {
     switch (iconName) {
-      case 'UserCheck':
-        return <UserCheck className="w-5 h-5 text-sky-600" />;
-      case 'Code2':
-        return <Code2 className="w-5 h-5 text-sky-600" />;
-      case 'LayoutTemplate':
-        return <LayoutTemplate className="w-5 h-5 text-sky-600" />;
-      case 'Sparkles':
-        return <Sparkles className="w-5 h-5 text-sky-600" />;
-      default:
-        return <Sparkles className="w-5 h-5 text-sky-600" />;
+      case 'UserCheck': return <UserCheck className="w-6 h-6 text-slate-800" />;
+      case 'Code2': return <Code2 className="w-6 h-6 text-slate-800" />;
+      case 'LayoutTemplate': return <LayoutTemplate className="w-6 h-6 text-slate-800" />;
+      case 'Sparkles': return <Sparkles className="w-6 h-6 text-slate-800" />;
+      default: return <Sparkles className="w-6 h-6 text-slate-800" />;
     }
   };
 
   return (
-    <section id="skills" className="py-10 sm:py-12">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-3">
+    <div className="w-full h-full flex flex-col">
+      {/* Header */}
+      <div className="mb-8 border-b-4 border-slate-800/20 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-widest text-sky-700 mb-1 border-l-2 border-sky-400 pl-2">
-            核心技能 · CORE COMPETENCIES
+          <h2 className="text-4xl font-black uppercase tracking-widest text-slate-800">
+            Skills
           </h2>
-          <p className="text-xl sm:text-2xl font-light tracking-tight text-slate-900">
-            我擅长什么 · 技能矩阵
+          <p className="text-sm font-bold text-slate-800/60 uppercase tracking-widest mt-1">
+            技能与能力矩阵
           </p>
         </div>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-md">
+        <div className="ink-border bg-white/60 px-3 py-1.5 inline-block self-start md:self-end text-xs font-bold uppercase tracking-widest">
           心理学理论洞察 × 数字化工具与数据清洗 × 敏捷原型落地
-        </p>
+        </div>
       </div>
 
-      {/* 4 Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12 pr-2 overflow-y-auto">
         {skillsData.map((skill, index) => (
           <motion.div
             key={skill.id}
@@ -52,56 +47,60 @@ export const SkillsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: index * 0.08 }}
-            className="bg-white rounded-xl border border-slate-100 hover:border-sky-200 p-5 shadow-xs transition-all flex flex-col justify-between group"
+            className="ink-panel p-5 flex flex-col justify-between group hover:-translate-y-1 transition-transform"
           >
             <div>
-              {/* Card Header with Icon & Quantitative Pill */}
-              <div className="flex items-start justify-between gap-4 mb-3">
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center group-hover:bg-sky-100/80 transition-colors">
+                  <div className="w-12 h-12 rounded-sm bg-slate-200/20 border-2 border-slate-800/20 flex items-center justify-center">
                     {getIcon(skill.iconName)}
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900 group-hover:text-sky-700 transition-colors">
+                    <h3 className="text-lg font-black text-slate-800">
                       {skill.title}
                     </h3>
-                    <p className="text-xs text-slate-500">{skill.subtitle}</p>
+                    <p className="text-xs font-bold text-slate-800/60 uppercase tracking-widest">
+                      {skill.subtitle}
+                    </p>
                   </div>
                 </div>
 
                 {/* Metric pill */}
-                <div className="shrink-0 text-right bg-sky-50 border border-sky-100 px-2 py-0.5 rounded">
-                  <div className="text-xs font-bold text-sky-800 font-mono">
+                <div className="shrink-0 text-right bg-white border-2 border-slate-800/20 px-2 py-0.5 rounded-sm flex flex-col">
+                  <div className="text-sm font-black text-slate-800">
                     {skill.keyMetric}
                   </div>
-                  <div className="text-[10px] text-slate-500">
+                  <div className="text-[10px] font-bold text-slate-800/70 uppercase tracking-tighter">
                     {skill.metricLabel}
                   </div>
                 </div>
               </div>
 
-              {/* Main short description */}
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
-                {skill.description}
-              </p>
-
-              {/* Bulleted Evidence Points */}
-              <div className="space-y-1.5 mb-4">
-                {skill.details.map((detail, dIdx) => (
-                  <div key={dIdx} className="flex items-start gap-2 text-xs text-slate-600">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5" />
-                    <span>{detail}</span>
-                  </div>
-                ))}
+              {/* Description */}
+              <div className="ink-border bg-white p-3 mb-4 ">
+                <p className="text-sm font-medium text-slate-800 leading-relaxed">
+                  {skill.description}
+                </p>
               </div>
+
+              {/* Bullet Points */}
+              <ul className="space-y-2 mb-6">
+                {skill.details.map((detail, dIdx) => (
+                  <li key={dIdx} className="flex items-start gap-2 text-sm font-medium text-slate-800">
+                    <span className="text-[#D8C3A5] font-black shrink-0 mt-0.5">❖</span>
+                    <span className="leading-relaxed">{detail}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Tags footer */}
-            <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+            {/* Tags Footer */}
+            <div className="pt-4 border-t-2 border-slate-800/20 flex flex-wrap gap-2">
               {skill.tags.map((tag, tIdx) => (
                 <span
                   key={tIdx}
-                  className="px-2 py-0.5 bg-sky-100/70 text-sky-700 text-[11px] rounded font-medium"
+                  className="px-2 py-1 ink-border rounded-sm text-xs font-bold bg-slate-300/20 text-slate-800"
                 >
                   {tag}
                 </span>
@@ -110,6 +109,6 @@ export const SkillsSection: React.FC = () => {
           </motion.div>
         ))}
       </div>
-    </section>
+    </div>
   );
 };

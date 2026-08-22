@@ -3,17 +3,10 @@ import { motion } from 'motion/react';
 import {
   Phone,
   Mail,
-  GraduationCap,
-  Calendar,
-  Award,
-  Users,
-  FileSpreadsheet,
-  CalendarCheck,
   Copy,
   Check,
-  Sparkles,
   MapPin,
-  ExternalLink,
+  Sparkles
 } from 'lucide-react';
 import { profileData } from '../data/resumeData';
 import confetti from 'canvas-confetti';
@@ -29,7 +22,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast, onOpenCon
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     setCopiedField(label);
-    onShowToast(`已复制${label}：${text}`);
+    onShowToast(`Copied ${label}: ${text}`);
     setTimeout(() => {
       setCopiedField(null);
     }, 2000);
@@ -40,41 +33,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast, onOpenCon
       particleCount: 50,
       spread: 60,
       origin: { y: 0.7 },
-      colors: ['#38bdf8', '#0284c7', '#bae6fd', '#93c5fd'],
+      colors: ['#2C2C2C', '#A5B8A8', '#D8C3A5', '#A8B8CA'],
     });
   };
 
   return (
-    <section id="hero" className="pt-24 sm:pt-28 pb-10 sm:pb-12">
+    <div className="w-full h-full flex flex-col justify-center max-w-4xl mx-auto px-4 sm:px-0">
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="bg-white p-6 sm:p-8 md:p-10 rounded-2xl border border-slate-100 shadow-xs space-y-6"
+        className="ink-panel p-6 sm:p-10 space-y-8 bg-white relative"
       >
         {/* Top Header Row with Name and Meta */}
-        <div className="border-b border-sky-100 pb-6 flex flex-col md:flex-row justify-between md:items-end gap-4">
+        <div className="border-b-4 border-slate-800/20 pb-6 flex flex-col md:flex-row justify-between md:items-end gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-sky-50 text-sky-700 text-xs font-medium mb-3 border border-sky-100">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-200/20 ink-border text-slate-800 text-xs font-bold uppercase tracking-widest mb-4">
+              <span className="w-2 h-2 bg-slate-200 border border-slate-800/20 animate-pulse" />
               <span>寻找实习机会 · 可连续到岗 4 个月以上</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-sky-900">
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-800">
               {profileData.name}
-              <span className="text-xl sm:text-2xl font-normal text-sky-400 ml-2">
+              <span className="text-2xl sm:text-3xl font-bold text-[#A5B8A8] ml-3 uppercase">
                 Yulin Yang
               </span>
             </h1>
-            <p className="text-sky-600 mt-1 font-medium text-sm sm:text-base">
-              应用心理学 · 数据分析 · 交互产品原型
+            <p className="text-slate-800/80 mt-2 font-bold text-sm sm:text-base uppercase tracking-widest">
+              应用心理学 × 数据分析 × 交互产品原型
             </p>
           </div>
 
-          <div className="text-left md:text-right text-xs text-slate-500 space-y-1">
-            <div>中华女子学院 · 应用心理学（本科）</div>
-            <div className="flex items-center md:justify-end gap-2">
-              <span>2024.09 入学</span>
-              <span className="px-2 py-0.5 bg-sky-100 text-sky-800 rounded font-semibold text-[11px]">
+          <div className="text-left md:text-right text-xs font-bold text-slate-800 space-y-2 uppercase tracking-widest">
+            <div className="ink-border bg-white/60 px-2 py-1 inline-block md:block">中华女子学院 · 应用心理学 (本科)</div>
+            <div className="flex items-center md:justify-end gap-2 flex-wrap">
+              <span className="ink-border bg-white/60 px-2 py-1 inline-block">2024.09 入学</span>
+              <span className="px-2 py-1 bg-slate-200 ink-border text-slate-800">
                 年级排名前 3%
               </span>
             </div>
@@ -82,11 +75,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast, onOpenCon
         </div>
 
         {/* Highlight Quote Box */}
-        <div className="bg-sky-50/80 p-4 sm:p-5 rounded-xl border border-sky-100/70">
-          <h2 className="text-[11px] font-bold text-sky-800 uppercase tracking-widest mb-1.5">
-            专业定位 / 个人陈述
+        <div className="ink-border bg-white/60 p-5 sm:p-6  relative group cursor-pointer" onClick={triggerCelebrate}>
+          <div className="absolute -top-3 -right-3 w-8 h-8 bg-white ink-border rounded-full flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+            <Sparkles className="w-4 h-4 text-slate-800" />
+          </div>
+          <h2 className="text-xs font-black text-slate-800 uppercase tracking-widest mb-2 border-b-2 border-slate-800/20/20 pb-1 inline-block">
+            Professional Summary
           </h2>
-          <p className="text-xs sm:text-sm text-sky-900/90 leading-relaxed italic">
+          <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed italic">
             "{profileData.summary}"
           </p>
         </div>
@@ -94,69 +90,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast, onOpenCon
         {/* Contact Info & Highlights Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pt-2">
           {/* Direct Contact Badges (Clickable with 1-click copy) */}
-          <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold">
             {/* Phone */}
-            <div className="group flex items-center bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl transition-all overflow-hidden">
+            <div className="group flex items-center bg-white ink-border hover:bg-slate-200/20 transition-all overflow-hidden">
               <a
                 href={`tel:${profileData.phone}`}
-                className="flex items-center gap-2 px-3 py-2 text-slate-700 hover:text-sky-700 font-mono text-xs sm:text-sm"
+                className="flex items-center gap-2 px-3 py-2 text-slate-800"
               >
-                <Phone className="w-3.5 h-3.5 text-sky-600" />
+                <Phone className="w-4 h-4" />
                 <span>{profileData.phone}</span>
               </a>
               <button
-                onClick={() => copyToClipboard(profileData.phone, '电话')}
-                className="px-2.5 py-2 border-l border-slate-200 group-hover:border-sky-200 text-slate-400 hover:text-sky-600 transition-colors"
-                title="复制手机号"
+                onClick={() => copyToClipboard(profileData.phone, 'Phone')}
+                className="px-3 py-2 border-l-2 border-slate-800/20 bg-white/60 hover:bg-slate-200 transition-colors"
+                title="Copy Phone"
               >
-                {copiedField === '电话' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                {copiedField === 'Phone' ? (
+                  <Check className="w-4 h-4" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4" />
                 )}
               </button>
             </div>
 
             {/* Email */}
-            <div className="group flex items-center bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl transition-all overflow-hidden">
+            <div className="group flex items-center bg-white ink-border hover:bg-slate-300/20 transition-all overflow-hidden">
               <a
                 href={`mailto:${profileData.email}`}
-                className="flex items-center gap-2 px-3 py-2 text-slate-700 hover:text-sky-700 font-mono text-xs sm:text-sm"
+                className="flex items-center gap-2 px-3 py-2 text-slate-800"
               >
-                <Mail className="w-3.5 h-3.5 text-sky-600" />
+                <Mail className="w-4 h-4" />
                 <span>{profileData.email}</span>
               </a>
               <button
-                onClick={() => copyToClipboard(profileData.email, '邮箱')}
-                className="px-2.5 py-2 border-l border-slate-200 group-hover:border-sky-200 text-slate-400 hover:text-sky-600 transition-colors"
-                title="复制邮箱地址"
+                onClick={() => copyToClipboard(profileData.email, 'Email')}
+                className="px-3 py-2 border-l-2 border-slate-800/20 bg-white/60 hover:bg-slate-300 transition-colors"
+                title="Copy Email"
               >
-                {copiedField === '邮箱' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                {copiedField === 'Email' ? (
+                  <Check className="w-4 h-4" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4" />
                 )}
               </button>
             </div>
 
             {/* Location Pill */}
-            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-600 text-xs">
-              <MapPin className="w-3.5 h-3.5 text-slate-400" />
-              <span>北京 · 支持现场/远程</span>
+            <div className="flex items-center gap-2 px-3 py-2 bg-white ink-border text-slate-800">
+              <MapPin className="w-4 h-4" />
+              <span className="uppercase tracking-wide">北京 · 支持现场/远程</span>
             </div>
           </div>
 
           {/* Quick Metrics Pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {profileData.highlights.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-center min-w-[90px]"
+                className="bg-white/60 ink-border p-2 text-center min-w-[90px] hover:-translate-y-1 transition-transform cursor-default"
               >
-                <div className="text-xs font-semibold text-slate-900">
+                <div className="text-sm font-black text-slate-800">
                   {item.value}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">
+                <div className="text-[10px] font-bold uppercase tracking-tighter text-slate-800/70 mt-0.5">
                   {item.label}
                 </div>
               </div>
@@ -164,6 +160,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast, onOpenCon
           </div>
         </div>
       </motion.div>
-    </section>
+    </div>
   );
 };
