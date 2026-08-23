@@ -5,6 +5,7 @@ import { ExperiencePreview } from './previews/ExperiencePreview';
 import { AwardsPreview } from './previews/AwardsPreview';
 import { SkillsPreview } from './previews/SkillsPreview';
 import { ArrowLeft } from 'lucide-react';
+import StickerPeel from './anim/StickerPeel';
 
 interface LetterConfig {
   letter: string;
@@ -16,42 +17,42 @@ interface LetterConfig {
 const YANG_CONFIG: LetterConfig[] = [
   {
     letter: 'Y',
-    word: 'YULIN',
+    word: 'STORY',
     meaning: '个人简介 / Profile',
     targetId: 'hero',
   },
   {
     letter: 'A',
-    word: 'AWARDS',
+    word: 'REWARDS',
     meaning: '获奖荣誉 / Awards',
     targetId: 'awards',
   },
   {
     letter: 'N',
-    word: 'NEXT',
+    word: 'EXPERIENCE',
     meaning: '实践经历 / Experience',
     targetId: 'experience',
   },
   {
     letter: 'G',
-    word: 'GROWTH',
+    word: 'STRENGTHS',
     meaning: '核心技能 / Skills',
     targetId: 'skills',
   },
 ];
 
 interface LetterMenuProps {
-  onNavigate?: (targetId: string) => void;
+  onNavigate?: (targetId: string, itemId?: string) => void;
 }
 
 export const LetterMenu: React.FC<LetterMenuProps> = ({ onNavigate }) => {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
 
-  const handleEnterContent = () => {
+  const handleEnterContent = (itemId?: string) => {
     if (!activeLetter || !onNavigate) return;
     const config = YANG_CONFIG.find(c => c.letter === activeLetter);
     if (config) {
-      onNavigate(config.targetId);
+      onNavigate(config.targetId, itemId);
     }
   };
 
@@ -81,6 +82,37 @@ export const LetterMenu: React.FC<LetterMenuProps> = ({ onNavigate }) => {
       </AnimatePresence>
 
       <div className="relative z-10 w-full max-w-5xl h-[600px] flex items-center justify-center">
+        {/* The Sticker Peel on the Home Menu next to Y */}
+        {!activeLetter && (
+          <div className="absolute top-10 left-10 hidden md:block z-20">
+            <StickerPeel
+              imageSrc="/images/大头贴1.png"
+              width={160}
+              rotate={-15}
+              peelBackHoverPct={20}
+              peelBackActivePct={40}
+              shadowIntensity={0.6}
+              lightingIntensity={0.1}
+              initialPosition={{ x: 0, y: 0 }}
+            />
+          </div>
+        )}
+
+        {/* Second Sticker Peel next to G */}
+        {!activeLetter && (
+          <div className="absolute bottom-10 right-10 hidden md:block z-20">
+            <StickerPeel
+              imageSrc="/images/大头贴2.png"
+              width={140}
+              rotate={20}
+              peelBackHoverPct={20}
+              peelBackActivePct={40}
+              shadowIntensity={0.6}
+              lightingIntensity={0.1}
+            />
+          </div>
+        )}
+
         <AnimatePresence mode="wait">
           {!activeLetter ? (
             <motion.div 

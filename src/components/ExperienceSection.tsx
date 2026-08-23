@@ -3,10 +3,16 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Search, ChevronDown, ChevronUp, CheckCircle, FolderOpen } from 'lucide-react';
 import { experiencesData, experienceCategories } from '../data/resumeData';
 
-export const ExperienceSection: React.FC = () => {
+export const ExperienceSection: React.FC<{ activeItemId?: string | null }> = ({ activeItemId }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+
+  React.useEffect(() => {
+    if (activeItemId) {
+      setExpandedCards({ [activeItemId]: true });
+    }
+  }, [activeItemId]);
 
   const toggleExpand = (id: string) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -14,6 +20,9 @@ export const ExperienceSection: React.FC = () => {
 
   const filteredExperiences = useMemo(() => {
     return experiencesData.filter((exp) => {
+      if (activeItemId) {
+        return exp.id === activeItemId;
+      }
       const matchCategory =
         selectedCategory === 'all' || exp.category === selectedCategory;
       if (!matchCategory) return false;

@@ -1,80 +1,45 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import FlowingMenu from '../anim/FlowingMenu';
 
 interface PreviewProps {
-  onEnter: () => void;
+  onEnter: (itemId?: string) => void;
 }
 
-const words = [
-  "Python", "Data Analysis", "Research", "Psychology",
-  "FACS", "UI/UX", "Prototyping", "Interviews",
-  "Agile", "Startups", "Experiment", "Statistics"
+const experienceItems = [
+  { id: 'cas-psychology', link: '#', text: '中科院心理所', image: 'https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { id: 'emotion-web-startup', link: '#', text: '情绪干预产品', image: 'https://images.unsplash.com/photo-1781499455083-6ccc3beb20cd?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { id: 'museum-ar-observer', link: '#', text: 'AR导览观察员', image: 'https://images.unsplash.com/photo-1776394254711-4a0d7345269a?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { id: 'great-wall-info', link: '#', text: '信息架构优化', image: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { id: 'class-secretary', link: '#', text: '班级团支书', image: 'https://images.unsplash.com/photo-1544396821-4dd40b938ad3?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' }
 ];
 
 export const ExperiencePreview: React.FC<PreviewProps> = ({ onEnter }) => {
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center relative cursor-pointer group overflow-hidden" onClick={onEnter}>
-      {/* 3D Earth Text Sphere Simulation */}
-      <div className="relative w-80 h-80 flex items-center justify-center">
-        {/* Center element */}
-        <div className="absolute z-10 w-24 h-24 rounded-full ink-panel flex items-center justify-center shadow-[0_0_40px_rgba(255,255,255,0.8)]">
-          <span className="font-bold text-xl ink-text">NEXT</span>
-        </div>
-
-        {/* Orbiting text */}
-        <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '30s' }}>
-          {words.map((word, i) => {
-            const angle = (i / words.length) * Math.PI * 2;
-            const radius = 120;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-            return (
-              <div 
-                key={i} 
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-bold text-slate-500/80 tracking-widest whitespace-nowrap"
-                style={{
-                  transform: `translate(${x}px, ${y}px) rotate(${angle + Math.PI/2}rad)`,
-                }}
-              >
-                {word}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Second Orbit */}
-        <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '45s', animationDirection: 'reverse' }}>
-          {words.map((word, i) => {
-            const angle = (i / words.length) * Math.PI * 2 + Math.PI / 4;
-            const radius = 180;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius * 0.5; // Elliptical
-            return (
-              <div 
-                key={i} 
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400/60 whitespace-nowrap"
-                style={{
-                  transform: `translate(${x}px, ${y}px) rotate(${angle}rad) scale(${Math.sin(angle) > 0 ? 1.2 : 0.8})`,
-                  opacity: Math.sin(angle) > 0 ? 1 : 0.3
-                }}
-              >
-                {word}
-              </div>
-            );
-          })}
-        </div>
+    <div className="w-full h-full flex flex-col items-center justify-center relative group px-4 sm:px-12">
+      
+      <div className="w-full max-w-2xl h-[400px] z-10 ink-panel overflow-hidden">
+        <FlowingMenu 
+          items={experienceItems} 
+          textColor="#1e293b"
+          bgColor="rgba(255,255,255,0.2)"
+          marqueeBgColor="rgba(255,255,255,0.7)"
+          marqueeTextColor="#64748b"
+          onItemClick={(id) => onEnter(id)}
+        />
       </div>
 
-      <motion.div 
+      <motion.button 
+        onClick={() => onEnter()}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8 }}
-        className="absolute bottom-10 flex items-center gap-2 text-slate-700 font-bold uppercase tracking-widest z-20"
+        className="mt-8 flex items-center gap-2 px-6 py-3 ink-panel hover:bg-white/90 transition-colors text-slate-700 font-bold uppercase tracking-widest z-20"
       >
-        <span>Click to Enter</span>
+        <span>Enter Experience</span>
         <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
-      </motion.div>
+      </motion.button>
     </div>
   );
 };

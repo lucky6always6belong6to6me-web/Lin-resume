@@ -17,9 +17,18 @@ import {
 import { awardsData } from '../data/resumeData';
 import { AwardItem } from '../types';
 
-export const AwardsSection: React.FC = () => {
+export const AwardsSection: React.FC<{ activeItemId?: string | null }> = ({ activeItemId }) => {
   const [filter, setFilter] = useState<'all' | 'cert' | 'competition' | 'honor'>('all');
   const [selectedAward, setSelectedAward] = useState<AwardItem | null>(null);
+
+  React.useEffect(() => {
+    if (activeItemId) {
+      const award = awardsData.find(a => a.id === activeItemId);
+      if (award) {
+        setSelectedAward(award);
+      }
+    }
+  }, [activeItemId]);
 
   const getIcon = (iconName: string) => {
     const defaultColor = "text-slate-800";

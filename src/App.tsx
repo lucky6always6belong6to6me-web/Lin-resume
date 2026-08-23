@@ -15,8 +15,14 @@ export type ViewState = 'home' | 'hero' | 'skills' | 'experience' | 'awards';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewState>('home');
+  const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleNavigate = (id: string, itemId?: string) => {
+    setCurrentView(id as ViewState);
+    setActiveItemId(itemId || null);
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -39,7 +45,7 @@ export default function App() {
             transition={{ duration: 0.3 }}
             className="flex-1 flex flex-col justify-center items-center py-12"
           >
-            <LetterMenu onNavigate={(id) => setCurrentView(id as ViewState)} />
+            <LetterMenu onNavigate={handleNavigate} />
           </motion.div>
         );
       case 'hero':
@@ -66,7 +72,7 @@ export default function App() {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <SkillsSection />
+            <SkillsSection activeItemId={activeItemId} />
           </motion.div>
         );
       case 'experience':
@@ -78,7 +84,7 @@ export default function App() {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <ExperienceSection />
+            <ExperienceSection activeItemId={activeItemId} />
           </motion.div>
         );
       case 'awards':
@@ -90,7 +96,7 @@ export default function App() {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <AwardsSection />
+            <AwardsSection activeItemId={activeItemId} />
           </motion.div>
         );
       default:
@@ -105,7 +111,7 @@ export default function App() {
         {/* Navigation */}
         <HeaderNavbar
           currentView={currentView}
-          onNavigateHome={() => setCurrentView('home')}
+          onNavigateHome={() => handleNavigate('home')}
           onOpenContact={() => setIsContactOpen(true)}
           onPrint={handlePrint}
         />

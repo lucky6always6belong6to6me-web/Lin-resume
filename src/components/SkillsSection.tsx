@@ -1,16 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import {
-  UserCheck,
-  Code2,
-  LayoutTemplate,
-  Sparkles,
-  TrendingUp,
-  FolderOpen
-} from 'lucide-react';
+import { UserCheck, Code2, LayoutTemplate, Sparkles } from 'lucide-react';
 import { skillsData } from '../data/resumeData';
+import MagicBento from './anim/MagicBento';
 
-export const SkillsSection: React.FC = () => {
+export const SkillsSection: React.FC<{ activeItemId?: string | null }> = ({ activeItemId }) => {
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case 'UserCheck': return <UserCheck className="w-6 h-6 text-slate-800" />;
@@ -20,6 +14,10 @@ export const SkillsSection: React.FC = () => {
       default: return <Sparkles className="w-6 h-6 text-slate-800" />;
     }
   };
+
+  const filteredSkills = activeItemId 
+    ? skillsData.filter(s => s.id === activeItemId) 
+    : skillsData;
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -39,76 +37,81 @@ export const SkillsSection: React.FC = () => {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12 pr-2 overflow-y-auto">
-        {skillsData.map((skill, index) => (
-          <motion.div
-            key={skill.id}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: index * 0.08 }}
-            className="ink-panel p-5 flex flex-col justify-between group hover:-translate-y-1 transition-transform"
-          >
-            <div>
-              {/* Header */}
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-sm bg-slate-200/20 border-2 border-slate-800/20 flex items-center justify-center">
-                    {getIcon(skill.iconName)}
+      <MagicBento 
+        enableSpotlight={true}
+        spotlightRadius={400}
+        glowColor="200, 220, 240"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full pb-12 pr-2 overflow-y-auto">
+          {filteredSkills.map((skill, index) => (
+            <motion.div
+              key={skill.id}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: index * 0.08 }}
+              className="ink-panel p-5 flex flex-col justify-between group hover:-translate-y-1 transition-transform bg-white/80"
+            >
+              <div>
+                {/* Header */}
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-sm bg-slate-200/20 border-2 border-slate-800/20 flex items-center justify-center">
+                      {getIcon(skill.iconName)}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-black text-slate-800">
+                        {skill.title}
+                      </h3>
+                      <p className="text-xs font-bold text-slate-800/60 uppercase tracking-widest">
+                        {skill.subtitle}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-black text-slate-800">
-                      {skill.title}
-                    </h3>
-                    <p className="text-xs font-bold text-slate-800/60 uppercase tracking-widest">
-                      {skill.subtitle}
-                    </p>
+                  {/* Metric pill */}
+                  <div className="shrink-0 text-right bg-white border-2 border-slate-800/20 px-2 py-0.5 rounded-sm flex flex-col">
+                    <div className="text-sm font-black text-slate-800">
+                      {skill.keyMetric}
+                    </div>
+                    <div className="text-[10px] font-bold text-slate-800/70 uppercase tracking-tighter">
+                      {skill.metricLabel}
+                    </div>
                   </div>
                 </div>
 
-                {/* Metric pill */}
-                <div className="shrink-0 text-right bg-white border-2 border-slate-800/20 px-2 py-0.5 rounded-sm flex flex-col">
-                  <div className="text-sm font-black text-slate-800">
-                    {skill.keyMetric}
-                  </div>
-                  <div className="text-[10px] font-bold text-slate-800/70 uppercase tracking-tighter">
-                    {skill.metricLabel}
-                  </div>
+                {/* Description */}
+                <div className="ink-border bg-white/90 p-3 mb-4 rounded-lg">
+                  <p className="text-sm font-medium text-slate-800 leading-relaxed">
+                    {skill.description}
+                  </p>
                 </div>
+
+                {/* Bullet Points */}
+                <ul className="space-y-2 mb-6">
+                  {skill.details.map((detail, dIdx) => (
+                    <li key={dIdx} className="flex items-start gap-2 text-sm font-medium text-slate-800">
+                      <span className="text-slate-500 font-black shrink-0 mt-0.5">❖</span>
+                      <span className="leading-relaxed">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Description */}
-              <div className="ink-border bg-white p-3 mb-4 ">
-                <p className="text-sm font-medium text-slate-800 leading-relaxed">
-                  {skill.description}
-                </p>
-              </div>
-
-              {/* Bullet Points */}
-              <ul className="space-y-2 mb-6">
-                {skill.details.map((detail, dIdx) => (
-                  <li key={dIdx} className="flex items-start gap-2 text-sm font-medium text-slate-800">
-                    <span className="text-[#D8C3A5] font-black shrink-0 mt-0.5">❖</span>
-                    <span className="leading-relaxed">{detail}</span>
-                  </li>
+              {/* Tags Footer */}
+              <div className="pt-4 border-t-2 border-slate-800/20 flex flex-wrap gap-2">
+                {skill.tags.map((tag, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="px-2 py-1 ink-border rounded-sm text-xs font-bold bg-white/50 text-slate-800"
+                  >
+                    {tag}
+                  </span>
                 ))}
-              </ul>
-            </div>
-
-            {/* Tags Footer */}
-            <div className="pt-4 border-t-2 border-slate-800/20 flex flex-wrap gap-2">
-              {skill.tags.map((tag, tIdx) => (
-                <span
-                  key={tIdx}
-                  className="px-2 py-1 ink-border rounded-sm text-xs font-bold bg-slate-300/20 text-slate-800"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </MagicBento>
     </div>
   );
 };
