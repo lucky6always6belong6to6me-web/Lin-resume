@@ -38,9 +38,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onPrint }) => {
             </button>
             <button
               onClick={onOpenContact}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-slate-300 hover:bg-slate-400 text-slate-800 text-xs font-medium transition-colors shadow-2xs"
+              className="flex items-center gap-1.5 px-6 py-2.5 rounded-md bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition-colors shadow-md"
             >
-              <Mail className="w-3.5 h-3.5" />
+              <Mail className="w-4 h-4" />
               <span>联系我</span>
             </button>
             <button

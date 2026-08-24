@@ -20,7 +20,7 @@ export const ExperiencePreview: React.FC<PreviewProps> = ({ onEnter }) => {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center relative group px-4 sm:px-12">
       
-      <div className="w-full max-w-2xl h-[400px] z-10 ink-panel overflow-hidden">
+      <div className="w-full max-w-2xl h-[450px] z-10 ink-panel overflow-hidden">
         <FlowingMenu 
           items={experienceItems} 
           textColor="#1e293b"

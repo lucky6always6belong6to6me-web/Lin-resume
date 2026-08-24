@@ -18,26 +18,26 @@ interface LetterConfig {
 const YANG_CONFIG: LetterConfig[] = [
   {
     letter: 'Y',
-    word: 'STORY',
-    meaning: '个人简介 / Profile',
+    word: 'YULIN',
+    meaning: '个人简介',
     targetId: 'hero',
   },
   {
     letter: 'A',
     word: 'REWARDS',
-    meaning: '获奖荣誉 / Awards',
+    meaning: '获奖荣誉',
     targetId: 'awards',
   },
   {
     letter: 'N',
     word: 'EXPERIENCE',
-    meaning: '实践经历 / Experience',
+    meaning: '实践经历',
     targetId: 'experience',
   },
   {
     letter: 'G',
     word: 'STRENGTHS',
-    meaning: '核心技能 / Skills',
+    meaning: '核心技能',
     targetId: 'skills',
   },
 ];
