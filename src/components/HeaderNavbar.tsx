@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Printer, Mail, Home, Menu, X, ArrowLeft } from 'lucide-react';
+import StrokeText from './StrokeText';
+import TextPressure from './TextPressure';
 import { ViewState } from '../App';
 
 interface HeaderNavbarProps {
@@ -37,9 +39,9 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
             onClick={onNavigateBack}
             className="flex items-baseline gap-2 group cursor-pointer"
           >
-            <span className="text-xl font-black tracking-tight text-slate-800 uppercase">
-              YANG
-            </span>
+            <div className="w-24 h-8 flex items-center overflow-hidden pt-1">
+              <TextPressure text="YANG" flex={false} stroke={false} textColor="#1e293b" minFontSize={24} />
+            </div>
             <span className="text-xs font-bold text-slate-500 uppercase">
               Resume Profile
             </span>
@@ -48,20 +50,22 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
 
         {/* Action Controls */}
         <div className="hidden sm:flex items-center gap-3">
-          <button
-            onClick={onPrint}
-            className="ink-border flex items-center gap-1.5 px-3 py-1.5 bg-white/60 rounded-sm text-sm font-bold text-slate-800 transition-all"
-            title="Export / Print PDF"
-          >
-            <Printer className="w-4 h-4" />
-            <span>导出 / Print</span>
-          </button>
+
           <button
             onClick={onOpenContact}
-            className="ink-border flex items-center gap-1.5 px-4 py-1.5 rounded-sm text-sm font-bold bg-slate-300 text-slate-800 transition-all"
+            className="ink-border flex items-center justify-center px-6 py-2.5 rounded-sm font-bold bg-slate-300 hover:bg-slate-400 text-slate-900 transition-all shadow-md transform hover:-translate-y-0.5"
           >
-            <Mail className="w-4 h-4" />
-            <span>联系我 / Contact</span>
+            <div className="flex items-center gap-2" style={{ width: '90px', height: '24px' }}>
+              <StrokeText
+                text="联系我"
+                fontSize={18}
+                strokeColor="#0f172a"
+                fillColor="#0f172a"
+                strokeWidth={0.6}
+                letterSpacing={6}
+                trigger="loop"
+              />
+            </div>
           </button>
         </div>
 
@@ -69,9 +73,19 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
         <div className="flex items-center gap-2 sm:hidden">
           <button
             onClick={onOpenContact}
-            className="ink-border px-2.5 py-1.5 rounded-sm text-xs font-bold bg-slate-300 text-slate-800"
+            className="ink-border px-4 py-2 rounded-sm font-bold bg-slate-300 hover:bg-slate-400 text-slate-900 shadow-sm"
           >
-            联系
+            <div className="flex items-center justify-center" style={{ width: '50px', height: '20px' }}>
+              <StrokeText
+                text="联系"
+                fontSize={16}
+                strokeColor="#0f172a"
+                fillColor="#0f172a"
+                strokeWidth={0.5}
+                letterSpacing={4}
+                trigger="loop"
+              />
+            </div>
           </button>
         </div>
       </div>

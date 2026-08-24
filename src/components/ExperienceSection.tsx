@@ -40,7 +40,7 @@ export const ExperienceSection: React.FC<{ activeItemId?: string | null }> = ({ 
         exp.tags.some((t) => t.toLowerCase().includes(term))
       );
     });
-  }, [selectedCategory, searchTerm]);
+  }, [selectedCategory, searchTerm, activeItemId]);
 
   return (
     <div className="w-full h-full flex flex-col">

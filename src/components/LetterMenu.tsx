@@ -7,6 +7,7 @@ import { AwardsPreview } from './previews/AwardsPreview';
 import { SkillsPreview } from './previews/SkillsPreview';
 import { ArrowLeft } from 'lucide-react';
 import StickerPeel from './anim/StickerPeel';
+import TextPressure from './TextPressure';
 
 interface LetterConfig {
   letter: string;
@@ -95,6 +96,20 @@ export const LetterMenu: React.FC<LetterMenuProps> = ({ onNavigate }) => {
               shadowIntensity={0.6}
               lightingIntensity={0.1}
               initialPosition={{ x: 0, y: 0 }}
+            />
+          </div>
+        )}
+
+        
+        {/* Hello Text in Top Right */}
+        {!activeLetter && (
+          <div className="absolute top-0 right-4 md:top-8 md:right-12 w-48 h-24 md:w-80 md:h-32 z-0 opacity-60 pointer-events-none">
+            <TextPressure 
+              text="HELLO" 
+              flex={true} 
+              stroke={false} 
+              textColor="#94a3b8" 
+              minFontSize={36} 
             />
           </div>
         )}
