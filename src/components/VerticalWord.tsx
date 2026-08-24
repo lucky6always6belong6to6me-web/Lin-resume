@@ -12,9 +12,9 @@ export const VerticalWord: React.FC<VerticalWordProps> = ({ letter }) => {
 
   switch (letter) {
     case 'Y':
-      word = 'STORY';
+      word = 'YULIN';
       meaning = '个人简介';
-      splitIndex = 4;
+      splitIndex = 0;
       break;
     case 'A':
       word = 'REWARDS';
