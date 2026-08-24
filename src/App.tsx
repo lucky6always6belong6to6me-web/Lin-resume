@@ -24,6 +24,14 @@ export default function App() {
     setActiveItemId(itemId || null);
   };
 
+  const handleBack = () => {
+    if (activeItemId) {
+      setActiveItemId(null);
+    } else {
+      setCurrentView('home');
+    }
+  };
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
   };
@@ -111,7 +119,7 @@ export default function App() {
         {/* Navigation */}
         <HeaderNavbar
           currentView={currentView}
-          onNavigateHome={() => handleNavigate('home')}
+          onNavigateBack={handleBack}
           onOpenContact={() => setIsContactOpen(true)}
           onPrint={handlePrint}
         />

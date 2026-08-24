@@ -4,14 +4,14 @@ import { ViewState } from '../App';
 
 interface HeaderNavbarProps {
   currentView: ViewState;
-  onNavigateHome: () => void;
+  onNavigateBack: () => void;
   onOpenContact: () => void;
   onPrint: () => void;
 }
 
 export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ 
   currentView, 
-  onNavigateHome, 
+  onNavigateBack, 
   onOpenContact, 
   onPrint 
 }) => {
@@ -25,16 +25,16 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
         <div className="flex items-center gap-3">
           {currentView !== 'home' && (
             <button
-              onClick={onNavigateHome}
+              onClick={onNavigateBack}
               className="ink-border px-2.5 py-1.5 rounded-sm bg-slate-200 text-slate-800 text-sm font-bold flex items-center gap-1.5"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">主菜单 / Menu</span>
+              <span className="hidden sm:inline">返回 / Back</span>
             </button>
           )}
           
           <button
-            onClick={onNavigateHome}
+            onClick={onNavigateBack}
             className="flex items-baseline gap-2 group cursor-pointer"
           >
             <span className="text-xl font-black tracking-tight text-slate-800 uppercase">

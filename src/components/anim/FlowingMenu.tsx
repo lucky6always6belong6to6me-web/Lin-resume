@@ -66,13 +66,13 @@ export default function FlowingMenu({
                  animate={{ x: hoveredIndex === i ? ['0%', '-50%'] : '0%' }}
                  transition={{ repeat: Infinity, duration: 15, ease: 'linear' }}
                >
-                 <span className="text-4xl sm:text-6xl font-black uppercase tracking-wider mx-4" style={{ color: marqueeTextColor }}>{item.text} - {item.text} - {item.text} - {item.text} - </span>
-                 <span className="text-4xl sm:text-6xl font-black uppercase tracking-wider mx-4" style={{ color: marqueeTextColor }}>{item.text} - {item.text} - {item.text} - {item.text} - </span>
+                 <span className="text-2xl sm:text-4xl font-black uppercase tracking-wider mx-4" style={{ color: marqueeTextColor }}>{item.text} - {item.text} - {item.text} - {item.text} - </span>
+                 <span className="text-2xl sm:text-4xl font-black uppercase tracking-wider mx-4" style={{ color: marqueeTextColor }}>{item.text} - {item.text} - {item.text} - {item.text} - </span>
                </motion.div>
             </div>
 
             {/* Standard Text */}
-            <div className="relative z-20 text-3xl sm:text-5xl font-bold uppercase transition-transform duration-300 group-hover:translate-x-4" style={{ color: textColor }}>
+            <div className="relative z-20 text-xl sm:text-3xl font-bold uppercase transition-transform duration-300 group-hover:translate-x-4" style={{ color: textColor }}>
                <span className="opacity-100 group-hover:opacity-0 transition-opacity duration-300">{item.text}</span>
             </div>
           </div>

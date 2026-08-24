@@ -7,13 +7,14 @@ interface PreviewProps {
 }
 
 const awards = [
-  { id: 'cert-cet6', img: "/images/english.jpg", title: "英语六级", pos: { x: -120, y: -80 }, rotate: -15 },
+  { id: 'cert-cet6', img: "/images/english.jpg", title: "英语六级", pos: { x: -140, y: -80 }, rotate: -15 },
   { id: 'comp-computer-design', img: "/images/计算机设计大赛-1.jpg", title: "计算机设计大赛", pos: { x: 140, y: -60 }, rotate: 10 },
   { id: 'cert-sports', img: "/images/sport.jpg", title: "体育教练", pos: { x: -100, y: 80 }, rotate: -5 },
   { id: 'comp-paper', img: "/images/思想理论.jpg", title: "社实论文", pos: { x: 120, y: 70 }, rotate: 15 },
   { id: 'cert-facs', img: "/images/facs.jpg", title: "FACS微表情", pos: { x: 0, y: -10 }, rotate: 2 },
-  { id: 'comp-video', img: "/images/英语短视频大赛-1.jpg", title: "短视频大赛", pos: { x: -30, y: -140 }, rotate: -8 },
-  { id: 'comp-speech', img: "/images/21.jpg", title: "英语演讲", pos: { x: 30, y: 130 }, rotate: 6 }
+  { id: 'comp-video', img: "/images/英语短视频大赛-1.jpg", title: "短视频大赛", pos: { x: -40, y: -140 }, rotate: -8 },
+  { id: 'comp-speech', img: "/images/21.jpg", title: "英语演讲", pos: { x: 40, y: 130 }, rotate: 6 },
+  { id: 'comp-security', img: "/images/安全教育.jpg", title: "国家安全文创大赛", pos: { x: 0, y: -180 }, rotate: 0 }
 ];
 
 export const AwardsPreview: React.FC<PreviewProps> = ({ onEnter }) => {

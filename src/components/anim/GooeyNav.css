@@ -25,6 +25,8 @@
   text-shadow: 0 1px 1px hsl(205deg 30% 10% / 0.1);
 }
 
+
+
 .gooey-nav-container nav ul li {
   border-radius: 100vw;
   position: relative;
@@ -32,6 +34,9 @@
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
   box-shadow: 0 0 0.5px 1.5px transparent;
   color: #1e3a8a;
+  
+  font-size: 1.1rem; font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .gooey-nav-container nav ul li a {

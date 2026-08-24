@@ -56,34 +56,36 @@ export const ExperienceSection: React.FC<{ activeItemId?: string | null }> = ({ 
         </div>
 
         {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            {experienceCategories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`ink-border px-3 py-1 rounded-sm text-xs font-bold uppercase whitespace-nowrap transition-all ${
-                  selectedCategory === cat.id
-                    ? 'bg-slate-800 text-white  translate-y-[-2px]'
-                    : 'bg-slate-200 text-slate-800 hover:bg-slate-300 '
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+        {!activeItemId && (
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+              {experienceCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`ink-border px-3 py-1 rounded-sm text-xs font-bold uppercase whitespace-nowrap transition-all ${
+                    selectedCategory === cat.id
+                      ? 'bg-slate-800 text-white  translate-y-[-2px]'
+                      : 'bg-slate-200 text-slate-800 hover:bg-slate-300 '
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
 
-          <div className="relative ink-border bg-white flex items-center">
-            <Search className="w-4 h-4 text-slate-800 ml-2 absolute" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search..."
-              className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-sm font-bold bg-transparent border-none focus:outline-hidden text-slate-800 placeholder-[#2C2C2C]/40"
-            />
+            <div className="relative ink-border bg-white flex items-center">
+              <Search className="w-4 h-4 text-slate-800 ml-2 absolute" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search..."
+                className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-sm font-bold bg-transparent border-none focus:outline-hidden text-slate-800 placeholder-[#2C2C2C]/40"
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Experience List (Progressive Disclosure) */}

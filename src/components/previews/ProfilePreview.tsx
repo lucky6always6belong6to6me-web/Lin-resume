@@ -17,7 +17,7 @@ export const ProfilePreview: React.FC<PreviewProps> = ({ onEnter }) => {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center relative cursor-pointer group">
       
-      <div className="relative w-64 h-80 z-10" onClick={() => onEnter()}>
+      <div className="relative w-64 h-80 z-10">
         <Stack cards={profileImages} autoplay autoplayDelay={3000} randomRotation />
       </div>
 

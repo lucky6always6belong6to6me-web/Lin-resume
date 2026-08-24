@@ -47,6 +47,7 @@ export const AwardsSection: React.FC<{ activeItemId?: string | null }> = ({ acti
   };
 
   const filteredAwards = awardsData.filter((item) => {
+    if (activeItemId) return item.id === activeItemId;
     if (filter === 'all') return true;
     if (filter === 'cert') return item.category === 'cert' || item.category === 'sports';
     return item.category === filter;
@@ -66,7 +67,7 @@ export const AwardsSection: React.FC<{ activeItemId?: string | null }> = ({ acti
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+        {!activeItemId && (<div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           <button
             onClick={() => setFilter('all')}
             className={`ink-border px-3 py-1 rounded-sm text-xs font-bold uppercase transition-all ${
@@ -107,7 +108,7 @@ export const AwardsSection: React.FC<{ activeItemId?: string | null }> = ({ acti
           >
             表彰 Honors
           </button>
-        </div>
+        </div>)}
       </div>
 
       {/* Awards Grid (Paper Cards) */}

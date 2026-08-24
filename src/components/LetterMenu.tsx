@@ -1,3 +1,4 @@
+import { VerticalWord } from './VerticalWord';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ProfilePreview } from './previews/ProfilePreview';
@@ -172,7 +173,10 @@ export const LetterMenu: React.FC<LetterMenuProps> = ({ onNavigate }) => {
                 <span>Back</span>
               </button>
               
-              {renderPreview()}
+              <VerticalWord letter={activeLetter} />
+              <div className="z-10 w-full h-full flex flex-col items-center justify-center relative">
+                {renderPreview()}
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
